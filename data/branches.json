@@ -1,0 +1,41 @@
+[
+  {
+    "id": "br1",
+    "name": "Bakı Əsas Filial",
+    "address": "Bakı, Nərimanov rayonu",
+    "phone": "+994 12 345 67 89",
+    "email": "baku@avtoyuma.az",
+    "manager": "Əli Məmmədov",
+    "openingTime": "08:00",
+    "closingTime": "20:00",
+    "capacity": 5,
+    "isActive": true,
+    "createdAt": "2024-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "br2",
+    "name": "Bakı Detailing Mərkəzi",
+    "address": "Bakı, Yasamal rayonu",
+    "phone": "+994 12 345 67 90",
+    "email": "detailing@avtoyuma.az",
+    "manager": "Vüsal Hüseynov",
+    "openingTime": "09:00",
+    "closingTime": "22:00",
+    "capacity": 3,
+    "isActive": true,
+    "createdAt": "2024-01-15T10:00:00.000Z"
+  },
+  {
+    "id": "br3",
+    "name": "Sumqayıt Filialı",
+    "address": "Sumqayıt, Mərkəzi küçə",
+    "phone": "+994 18 123 45 67",
+    "email": "sumqayit@avtoyuma.az",
+    "manager": "Rəşid İbrahimov",
+    "openingTime": "08:30",
+    "closingTime": "19:30",
+    "capacity": 4,
+    "isActive": true,
+    "createdAt": "2024-02-01T10:00:00.000Z"
+  }
+]

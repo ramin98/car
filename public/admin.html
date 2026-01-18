@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İdarəetmə Paneli - Avtoyuma Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-cogs"></i>
+                <h1>Sistem İdarəetməsi</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html"><i class="fas fa-home"></i> Ana Səhifə</a>
+                <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="appointments.html"><i class="fas fa-calendar-alt"></i> Randevular</a>
+                <a href="reports.html"><i class="fas fa-file-alt"></i> Hesabatlar</a>
+                <a href="admin.html" class="active"><i class="fas fa-cog"></i> İdarəetmə</a>
+            </nav>
+            <div class="user-info">
+                <span>Admin Paneli</span>
+                <button onclick="backupData()" class="btn btn-warning" style="margin-top: 5px;">
+                    <i class="fas fa-database"></i> Backup
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-section" style="background: linear-gradient(135deg, #FF9800, #FF5722);">
+                <h2>Sistem İdarəetmə Paneli</h2>
+                <p>Bütün sistem parametrlərinizi buradan idarə edin</p>
+            </div>
+
+            <div class="quick-stats">
+                <div class="stat-card" onclick="openTab(event, 'branches-tab')" style="cursor: pointer;">
+                    <div class="stat-icon" style="background-color: #2196F3;">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-branches">0</h3>
+                        <p>Filial</p>
+                    </div>
+                </div>
+                <div class="stat-card" onclick="openTab(event, 'employees-tab')" style="cursor: pointer;">
+                    <div class="stat-icon" style="background-color: #4CAF50;">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-employees">0</h3>
+                        <p>Aktiv İşçi</p>
+                    </div>
+                </div>
+                <div class="stat-card" onclick="openTab(event, 'services-tab')" style="cursor: pointer;">
+                    <div class="stat-icon" style="background-color: #9C27B0;">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-services">0</h3>
+                        <p>Aktiv Xidmət</p>
+                    </div>
+                </div>
+                <div class="stat-card" onclick="openTab(event, 'customers-tab')" style="cursor: pointer;">
+                    <div class="stat-icon" style="background-color: #FF9800;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-customers-admin">0</h3>
+                        <p>Müştəri</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'branches-tab')">
+                    <i class="fas fa-store"></i> Filiallar
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'employees-tab')">
+                    <i class="fas fa-user-tie"></i> İşçilər
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'services-tab')">
+                    <i class="fas fa-concierge-bell"></i> Xidmətlər
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'customers-tab')">
+                    <i class="fas fa-users"></i> Müştərilər
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'settings-tab')">
+                    <i class="fas fa-cogs"></i> Parametrlər
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'system-tab')">
+                    <i class="fas fa-server"></i> Sistem
+                </button>
+            </div>
+
+            <!-- Filiallar Bölməsi -->
+            <div id="branches-tab" class="tab-content active">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3><i class="fas fa-store"></i> Filialların Siyahısı</h3>
+                        <div class="table-actions">
+                            <input type="text" id="search-branches" class="form-control" 
+                                   placeholder="Filial axtar..." onkeyup="searchTable('branches-table', 'search-branches')">
+                            <button onclick="openModal('branch-modal')" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Yeni Filial
+                            </button>
+                            <button onclick="exportData('branches')" class="btn btn-warning">
+                                <i class="fas fa-file-export"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="branches-table">
+                            <thead>
+                                <tr>
+                                    <th>Filial Adı</th>
+                                    <th>Ünvan</th>
+                                    <th>Telefon</th>
+                                    <th>Menecer</th>
+                                    <th>İş Saatları</th>
+                                    <th>Tutum</th>
+                                    <th>Status</th>
+                                    <th>Əməliyyatlar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="branches-list">
+                                <!-- Filiallar burada yüklənəcək -->
+                                <tr>
+                                    <td colspan="8" class="text-center">
+                                        <div class="loading">
+                                            <i class="fas fa-spinner fa-spin"></i> Yüklənir...
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İşçilər Bölməsi -->
+            <div id="employees-tab" class="tab-content">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3><i class="fas fa-user-tie"></i> İşçilərin Siyahısı</h3>
+                        <div class="table-actions">
+                            <input type="text" id="search-employees" class="form-control" 
+                                   placeholder="İşçi axtar..." onkeyup="searchTable('employees-table', 'search-employees')">
+                            <button onclick="openModal('employee-modal')" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> Yeni İşçi
+                            </button>
+                            <button onclick="exportData('employees')" class="btn btn-warning">
+                                <i class="fas fa-file-export"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="employees-table">
+                            <thead>
+                                <tr>
+                                    <th>İşçi</th>
+                                    <th>Telefon</th>
+                                    <th>Email</th>
+                                    <th>İxtisaslar</th>
+                                    <th>Saatlıq Qiymət</th>
+                                    <th>İş Sayı</th>
+                                    <th>Status</th>
+                                    <th>Əməliyyatlar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employees-list">
+                                <!-- İşçilər burada yüklənəcək -->
+                                <tr>
+                                    <td colspan="8" class="text-center">
+                                        <div class="loading">
+                                            <i class="fas fa-spinner fa-spin"></i> Yüklənir...
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Xidmətlər Bölməsi -->
+            <div id="services-tab" class="tab-content">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3><i class="fas fa-concierge-bell"></i> Xidmətlərin Siyahısı</h3>
+                        <div class="table-actions">
+                            <input type="text" id="search-services" class="form-control" 
+                                   placeholder="Xidmət axtar..." onkeyup="searchTable('services-table', 'search-services')">
+                            <button onclick="openModal('service-modal')" class="btn btn-primary">
+                                <i class="fas fa-plus-circle"></i> Yeni Xidmət
+                            </button>
+                            <button onclick="exportData('services')" class="btn btn-warning">
+                                <i class="fas fa-file-export"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="services-table">
+                            <thead>
+                                <tr>
+                                    <th>Xidmət Adı</th>
+                                    <th>Təsvir</th>
+                                    <th>Kateqoriya</th>
+                                    <th>Qiymət (₼)</th>
+                                    <th>Xərc (₼)</th>
+                                    <th>Müddət (dəq)</th>
+                                    <th>Status</th>
+                                    <th>Əməliyyatlar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="services-list">
+                                <!-- Xidmətlər burada yüklənəcək -->
+                                <tr>
+                                    <td colspan="8" class="text-center">
+                                        <div class="loading">
+                                            <i class="fas fa-spinner fa-spin"></i> Yüklənir...
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Müştərilər Bölməsi -->
+            <div id="customers-tab" class="tab-content">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3><i class="fas fa-users"></i> Müştərilərin Siyahısı</h3>
+                        <div class="table-actions">
+                            <input type="text" id="search-customers" class="form-control" 
+                                   placeholder="Müştəri axtar..." onkeyup="searchTable('customers-table', 'search-customers')">
+                            <button onclick="openModal('customer-modal')" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> Yeni Müştəri
+                            </button>
+                            <button onclick="exportData('customers')" class="btn btn-warning">
+                                <i class="fas fa-file-export"></i> Export
+                            </button>
+                            <button onclick="openCustomerAnalytics()" class="btn btn-info">
+                                <i class="fas fa-chart-pie"></i> Analitika
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="customers-table">
+                            <thead>
+                                <tr>
+                                    <th>Müştəri</th>
+                                    <th>Telefon</th>
+                                    <th>Email</th>
+                                    <th>Ziyarət Sayı</th>
+                                    <th>Xərclənən (₼)</th>
+                                    <th>Bonus Xalları</th>
+                                    <th>Son Ziyarət</th>
+                                    <th>Əməliyyatlar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-list">
+                                <!-- Müştərilər burada yüklənəcək -->
+                                <tr>
+                                    <td colspan="8" class="text-center">
+                                        <div class="loading">
+                                            <i class="fas fa-spinner fa-spin"></i> Yüklənir...
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parametrlər Bölməsi -->
+            <div id="settings-tab" class="tab-content">
+                <div class="form-container">
+                    <h3><i class="fas fa-sliders-h"></i> Sistem Parametrləri</h3>
+                    
+                    <div class="settings-group">
+                        <h4><i class="fas fa-building"></i> Biznes Məlumatları</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Biznes Adı</label>
+                                <input type="text" id="business-name" class="form-control" value="Avtoyuma Pro">
+                            </div>
+                            <div class="form-group">
+                                <label>Valyuta</label>
+                                <select id="currency" class="form-control">
+                                    <option value="₼" selected>Azərbaycan Manatı (₼)</option>
+                                    <option value="$">ABŞ Dolları ($)</option>
+                                    <option value="€">Avro (€)</option>
+                                    <option value="₽">Rus Rublu (₽)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Vaqon Saatı</label>
+                                <input type="text" id="timezone" class="form-control" value="Asia/Baku" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>İş Saatları (Default)</label>
+                                <input type="text" id="work-hours" class="form-control" value="08:00-20:00">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h4><i class="fas fa-money-bill-wave"></i> Maliyyə Parametrləri</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>ƏDV Dərəcəsi (%)</label>
+                                <input type="number" id="tax-rate" class="form-control" value="18" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label>Minimum Ədvə (%)</label>
+                                <input type="number" id="deposit-rate" class="form-control" value="20" step="5">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Bonus Sistemi (1 ₼ = xal)</label>
+                                <input type="number" id="bonus-rate" class="form-control" value="1" step="0.5">
+                            </div>
+                            <div class="form-group">
+                                <label>Xal Dəyəri (1 xal = ₼)</label>
+                                <input type="number" id="point-value" class="form-control" value="0.01" step="0.005">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h4><i class="fas fa-bell"></i> Bildiriş Parametrləri</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Bildiriş Email-i</label>
+                                <input type="email" id="notification-email" class="form-control" 
+                                       value="admin@avtoyuma.az">
+                            </div>
+                            <div class="form-group">
+                                <label>SMS Göndərmə</label>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="sms-enabled" checked>
+                                    <label for="sms-enabled">SMS bildirişləri aktiv et</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Randevu Xatırlatma (saat)</label>
+                                <input type="number" id="reminder-hours" class="form-control" value="24" min="1" max="168">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Bildirişləri</label>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="email-notifications" checked>
+                                    <label for="email-notifications">Email bildirişləri aktiv et</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h4><i class="fas fa-lock"></i> Təhlükəsizlik Parametrləri</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Session Müddəti (dəq)</label>
+                                <input type="number" id="session-timeout" class="form-control" value="30" min="5" max="480">
+                            </div>
+                            <div class="form-group">
+                                <label>IP Məhdudiyyəti</label>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="ip-restriction">
+                                    <label for="ip-restriction">IP əsaslı giriş məhdudiyyəti</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Şifrə Mürəkkəbliyi</label>
+                                <select id="password-complexity" class="form-control">
+                                    <option value="low">Aşağı</option>
+                                    <option value="medium" selected>Orta</option>
+                                    <option value="high">Yüksək</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Şifrə Yeniləmə (gün)</label>
+                                <input type="number" id="password-expiry" class="form-control" value="90" min="30" max="365">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row" style="margin-top: 30px;">
+                        <div class="form-group" style="text-align: center; width: 100%;">
+                            <button onclick="saveSettings()" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save"></i> Bütün Parametrləri Saxla
+                            </button>
+                            <button onclick="resetSettings()" class="btn btn-secondary">
+                                <i class="fas fa-undo"></i> Standart Parametrlər
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sistem Bölməsi -->
+            <div id="system-tab" class="tab-content">
+                <div class="form-container">
+                    <h3><i class="fas fa-server"></i> Sistem Statusu və Alətləri</h3>
+                    
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #4CAF50;">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="db-size">0 MB</h3>
+                                <p>Database Ölçüsü</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #2196F3;">
+                                <i class="fas fa-hdd"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="storage-free">0 GB</h3>
+                                <p>Boş Yaddaş</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #FF9800;">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="active-users">0</h3>
+                                <p>Aktiv İstifadəçi</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #9C27B0;">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="uptime">0 gün</h3>
+                                <p>Sistem Uptime</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group" style="margin-top: 30px;">
+                        <h4><i class="fas fa-tools"></i> Sistem Alətləri</h4>
+                        <div class="action-buttons">
+                            <button onclick="backupData()" class="action-btn primary">
+                                <i class="fas fa-database"></i> Tam Backup Yarat
+                            </button>
+                            <button onclick="optimizeDatabase()" class="action-btn secondary">
+                                <i class="fas fa-broom"></i> Database Təmizlə
+                            </button>
+                            <button onclick="clearCache()" class="action-btn success">
+                                <i class="fas fa-trash-alt"></i> Cache Təmizlə
+                            </button>
+                            <button onclick="checkUpdates()" class="action-btn warning">
+                                <i class="fas fa-sync-alt"></i> Yeniləmələri Yoxla
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group" style="margin-top: 30px;">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Təhlükəsizlik Əməliyyatları</h4>
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-circle"></i>
+                            Bu əməliyyatlar sistemə təsir edə bilər. Diqqətli istifadə edin!
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button onclick="forceLogoutAll()" class="action-btn danger">
+                                <i class="fas fa-sign-out-alt"></i> Hamını Çıxar
+                            </button>
+                            <button onclick="disableSystem()" class="action-btn danger">
+                                <i class="fas fa-power-off"></i> Sistemə Müvəqqəti Dayan
+                            </button>
+                            <button onclick="resetSystem()" class="action-btn danger">
+                                <i class="fas fa-redo"></i> Sistemi Sıfırla
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group" style="margin-top: 30px;">
+                        <h4><i class="fas fa-chart-line"></i> Performans Monitorinqi</h4>
+                        <div class="performance-metrics">
+                            <div class="metric">
+                                <label>CPU İstifadəsi</label>
+                                <div class="progress-bar">
+                                    <div class="progress" id="cpu-usage" style="width: 25%; background-color: #4CAF50;"></div>
+                                </div>
+                                <span id="cpu-percent">25%</span>
+                            </div>
+                            
+                            <div class="metric">
+                                <label>RAM İstifadəsi</label>
+                                <div class="progress-bar">
+                                    <div class="progress" id="ram-usage" style="width: 40%; background-color: #2196F3;"></div>
+                                </div>
+                                <span id="ram-percent">40%</span>
+                            </div>
+                            
+                            <div class="metric">
+                                <label>Disk İstifadəsi</label>
+                                <div class="progress-bar">
+                                    <div class="progress" id="disk-usage" style="width: 65%; background-color: #FF9800;"></div>
+                                </div>
+                                <span id="disk-percent">65%</span>
+                            </div>
+                            
+                            <div class="metric">
+                                <label>Şəbəkə Trafiki</label>
+                                <div class="progress-bar">
+                                    <div class="progress" id="network-usage" style="width: 15%; background-color: #9C27B0;"></div>
+                                </div>
+                                <span id="network-percent">15%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row" style="margin-top: 30px; text-align: center;">
+                        <button onclick="refreshSystemStatus()" class="btn btn-primary">
+                            <i class="fas fa-sync-alt"></i> Statusu Yenilə
+                        </button>
+                        <button onclick="generateSystemReport()" class="btn btn-success">
+                            <i class="fas fa-file-alt"></i> Sistem Hesabatı
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 Avtoyuma Pro İdarəetmə Sistemi | Admin Paneli - Versiya 1.0</p>
+        </footer>
+    </div>
+
+    <!-- Filial Modalı -->
+    <div class="modal" id="branch-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-store"></i> Yeni Filial</h3>
+                <button class="modal-close" onclick="closeModal('branch-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="branch-form">
+                    <input type="hidden" id="branch-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Filial Adı *</label>
+                            <input type="text" id="branch-name" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ünvan *</label>
+                            <input type="text" id="branch-address" name="address" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Telefon *</label>
+                            <input type="tel" id="branch-phone" name="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="branch-email" name="email" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Menecer</label>
+                            <input type="text" id="branch-manager" name="manager" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Tutum (maşın sayı)</label>
+                            <input type="number" id="branch-capacity" name="capacity" class="form-control" value="5" min="1" max="20">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Açılış Saatı</label>
+                            <input type="time" id="branch-opening" name="openingTime" class="form-control" value="08:00">
+                        </div>
+                        <div class="form-group">
+                            <label>Bağlanış Saatı</label>
+                            <input type="time" id="branch-closing" name="closingTime" class="form-control" value="20:00">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="branch-status" name="isActive" class="form-control">
+                                <option value="true" selected>Aktiv</option>
+                                <option value="false">Qeyri-aktiv</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Qeydlər</label>
+                        <textarea id="branch-notes" name="notes" class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('branch-modal')" class="btn btn-secondary">Ləğv et</button>
+                <button onclick="saveBranch()" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Yadda Saxla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- İşçi Modalı -->
+    <div class="modal" id="employee-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Yeni İşçi</h3>
+                <button class="modal-close" onclick="closeModal('employee-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="employee-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ad Soyad *</label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefon *</label>
+                            <input type="tel" name="phone" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Vəzifə *</label>
+                            <input type="text" name="position" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Filial</label>
+                            <select name="branchId" class="form-control">
+                                <option value="">Filial seçin</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Saatlıq Qiymət (₼)</label>
+                            <input type="number" name="hourlyRate" class="form-control" step="0.5" value="8">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>İxtisaslar (vergüllə ayrılın)</label>
+                            <input type="text" name="specialties" class="form-control" 
+                                   placeholder="yuma, detailing, cilalama">
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select name="isActive" class="form-control">
+                                <option value="true" selected>Aktiv</option>
+                                <option value="false">Qeyri-aktiv</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('employee-modal')" class="btn btn-secondary">Ləğv et</button>
+                <button onclick="saveEmployee()" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Yadda Saxla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Xidmət Modalı -->
+    <div class="modal" id="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Yeni Xidmət</h3>
+                <button class="modal-close" onclick="closeModal('service-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="service-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Xidmət Adı *</label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kateqoriya</label>
+                            <select name="category" class="form-control">
+                                <option value="yuma">Yuma</option>
+                                <option value="detailing">Detailing</option>
+                                <option value="təmizlik">Təmizlik</option>
+                                <option value="digər">Digər</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Qiymət (₼) *</label>
+                            <input type="number" name="price" class="form-control" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Xərc (₼)</label>
+                            <input type="number" name="cost" class="form-control" step="0.01">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Müddət (dəqiqə)</label>
+                            <input type="number" name="duration" class="form-control" value="30" min="5" max="480">
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select name="isActive" class="form-control">
+                                <option value="true" selected>Aktiv</option>
+                                <option value="false">Qeyri-aktiv</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Təsvir</label>
+                        <textarea name="description" class="form-control" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="is-popular" name="isPopular" value="true">
+                                <label for="is-popular">Populyar xidmət kimi göstər</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('service-modal')" class="btn btn-secondary">Ləğv et</button>
+                <button onclick="saveService()" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Yadda Saxla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Müştəri Modalı -->
+    <div class="modal" id="customer-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Yeni Müştəri</h3>
+                <button class="modal-close" onclick="closeModal('customer-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="customer-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ad Soyad *</label>
+                            <input type="text" name="fullName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefon *</label>
+                            <input type="tel" name="phone" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Maşın Modeli</label>
+                            <input type="text" name="carModel" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Qeydiyyat Nömrəsi</label>
+                            <input type="text" name="carPlate" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Qeydlər</label>
+                        <textarea name="notes" class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('customer-modal')" class="btn btn-secondary">Ləğv et</button>
+                <button onclick="saveCustomer()" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Yadda Saxla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script>
+        // İlkin yükləmə
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBranches();
+            loadEmployees();
+            loadServices();
+            loadCustomersList();
+            loadSettings();
+            loadSystemStatus();
+            
+            // Statistikaları yenilə
+            updateAdminStats();
+        });
+
+        // Admin statistikalarını yenilə
+        async function updateAdminStats() {
+            try {
+                const [branchesRes, employeesRes, servicesRes, customersRes] = await Promise.all([
+                    fetch('/api/branches'),
+                    fetch('/api/employees'),
+                    fetch('/api/services'),
+                    fetch('/api/customers')
+                ]);
+                
+                const branches = await branchesRes.json();
+                const employees = await employeesRes.json();
+                const services = await servicesRes.json();
+                const customers = await customersRes.json();
+                
+                // Aktiv filiallar
+                const activeBranches = branches.filter(b => b.isActive).length;
+                document.getElementById('total-branches').textContent = activeBranches;
+                
+                // Aktiv işçilər
+                const activeEmployees = employees.filter(e => e.isActive).length;
+                document.getElementById('total-employees').textContent = activeEmployees;
+                
+                // Aktiv xidmətlər
+                const activeServices = services.filter(s => s.isActive).length;
+                document.getElementById('total-services').textContent = activeServices;
+                
+                // Ümumi müştərilər
+                document.getElementById('total-customers-admin').textContent = customers.length;
+                
+            } catch (error) {
+                console.error('Statistikaları yeniləyərkən xəta:', error);
+            }
+        }
+
+        // Sistem statusunu yüklə
+        async function loadSystemStatus() {
+            try {
+                // Mock data - real sistemdə API-dən gələcək
+                document.getElementById('db-size').textContent = '2.5 MB';
+                document.getElementById('storage-free').textContent = '15.8 GB';
+                document.getElementById('active-users').textContent = '3';
+                document.getElementById('uptime').textContent = '7 gün';
+                
+                // Performans metrikalarını yenilə
+                updatePerformanceMetrics();
+                
+            } catch (error) {
+                console.error('Sistem statusunu yükləyərkən xəta:', error);
+            }
+        }
+
+        // Performans metrikalarını yenilə
+        function updatePerformanceMetrics() {
+            // Mock data
+            const metrics = {
+                cpu: Math.floor(Math.random() * 30) + 20,
+                ram: Math.floor(Math.random() * 40) + 30,
+                disk: Math.floor(Math.random() * 30) + 50,
+                network: Math.floor(Math.random() * 20) + 10
+            };
+            
+            document.getElementById('cpu-usage').style.width = metrics.cpu + '%';
+            document.getElementById('cpu-percent').textContent = metrics.cpu + '%';
+            
+            document.getElementById('ram-usage').style.width = metrics.ram + '%';
+            document.getElementById('ram-percent').textContent = metrics.ram + '%';
+            
+            document.getElementById('disk-usage').style.width = metrics.disk + '%';
+            document.getElementById('disk-percent').textContent = metrics.disk + '%';
+            
+            document.getElementById('network-usage').style.width = metrics.network + '%';
+            document.getElementById('network-percent').textContent = metrics.network + '%';
+        }
+
+        // Sistem funksiyaları
+        function refreshSystemStatus() {
+            loadSystemStatus();
+            updateAdminStats();
+            alert('Sistem statusu yeniləndi!');
+        }
+
+        function optimizeDatabase() {
+            if (confirm('Database təmizləmək istədiyinizə əminsiniz?')) {
+                alert('Database optimallaşdırılır...');
+                // Burada real database optimizasiya kodu olacaq
+            }
+        }
+
+        function clearCache() {
+            if (confirm('Cache təmizləmək istədiyinizə əminsiniz?')) {
+                alert('Cache təmizlənir...');
+                // Burada cache təmizləmə kodu olacaq
+            }
+        }
+
+        function checkUpdates() {
+            alert('Yeniləmələr yoxlanılır...');
+            // Burada yeniləmə yoxlama kodu olacaq
+        }
+
+        // Təhlükəsizlik funksiyaları
+        function forceLogoutAll() {
+            if (confirm('Bütün istifadəçiləri sistemdən çıxarmaq istədiyinizə əminsiniz?')) {
+                alert('Bütün istifadəçilər çıxarılır...');
+                // Burada real logout kodu olacaq
+            }
+        }
+
+        function disableSystem() {
+            if (confirm('Sistemi müvəqqəti dayandırmaq istədiyinizə əminsiniz?')) {
+                alert('Sistem dayandırılır... 5 dəqiqə sonra avtomatik başlayacaq.');
+                // Burada sistem dayandırma kodu olacaq
+            }
+        }
+
+        function resetSystem() {
+            if (confirm('SİSTEMİ SIFIRLAMAQ İSTƏDİYİNİZƏ ƏMİNSİNİZ?\n\nBu əməliyyat geri qaytarıla bilməz!')) {
+                const password = prompt('Təsdiq üçün admin şifrəsini daxil edin:');
+                if (password === 'admin123') {
+                    alert('Sistem sıfırlanır...');
+                    // Burada sistem sıfırlama kodu olacaq
+                } else {
+                    alert('Şifrə yanlışdır!');
+                }
+            }
+        }
+
+        // Digər funksiyalar
+        function saveCustomer() {
+            // Müştəri əlavə etmə funksiyası
+            alert('Müştəri əlavə edilir...');
+            // Real kod admin.js-də olacaq
+        }
+
+        function openCustomerAnalytics() {
+            alert('Müştəri analitikası hazırlanır...');
+        }
+
+        function generateSystemReport() {
+            alert('Sistem hesabatı hazırlanır...');
+        }
+    </script>
+</body>
+</html>

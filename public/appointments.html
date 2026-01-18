@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randevular - Avtoyuma Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-calendar-alt"></i>
+                <h1>Randevu İdarəetməsi</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html"><i class="fas fa-home"></i> Ana Səhifə</a>
+                <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="appointments.html" class="active"><i class="fas fa-calendar-alt"></i> Randevular</a>
+                <a href="reports.html"><i class="fas fa-file-alt"></i> Hesabatlar</a>
+                <a href="admin.html"><i class="fas fa-cog"></i> İdarəetmə</a>
+            </nav>
+            <div class="user-info">
+                <button onclick="openModal('new-appointment-modal')" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Yeni Randevu
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-section" style="background: linear-gradient(135deg, #2196F3, #21CBF3);">
+                <h2>Randevu İdarəetmə Paneli</h2>
+                <p>Bütün randevularınızı buradan idarə edin</p>
+            </div>
+
+            <div class="filter-section">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tarix</label>
+                        <input type="date" id="filter-date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="filter-status" class="form-control">
+                            <option value="all">Hamısı</option>
+                            <option value="pending">Gözləyir</option>
+                            <option value="confirmed">Təsdiqləndi</option>
+                            <option value="in_progress">Davam edir</option>
+                            <option value="completed">Tamamlandı</option>
+                            <option value="cancelled">Ləğv edildi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Filial</label>
+                        <select id="filter-branch" class="form-control">
+                            <option value="all">Hamısı</option>
+                            <!-- Filiallar burada yüklənəcək -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button onclick="loadAppointments()" class="btn btn-primary">
+                            <i class="fas fa-filter"></i> Filterlə
+                        </button>
+                        <button onclick="printAppointments()" class="btn btn-success">
+                            <i class="fas fa-print"></i> Çap et
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3><i class="fas fa-list"></i> Randevu Siyahısı</h3>
+                    <div class="table-actions">
+                        <input type="text" id="search-appointments" class="form-control" 
+                               placeholder="Axtarış..." onkeyup="searchTable('appointments-table', 'search-appointments')">
+                        <button onclick="exportAppointments()" class="btn btn-warning">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>Randevu №</th>
+                                <th>Müştəri</th>
+                                <th>Maşın</th>
+                                <th>Filial</th>
+                                <th>Xidmət</th>
+                                <th>Tarix & Vaxt</th>
+                                <th>Status</th>
+                                <th>Qiymət</th>
+                                <th>Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointments-list">
+                            <!-- Randevular burada yüklənəcək -->
+                            <tr>
+                                <td colspan="9" class="text-center">
+                                    <div class="loading">
+                                        <i class="fas fa-spinner fa-spin"></i> Yüklənir...
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button onclick="openModal('new-appointment-modal')" class="action-btn primary">
+                    <i class="fas fa-plus-circle"></i> Yeni Randevu Əlavə et
+                </button>
+                <button onclick="location.reload()" class="action-btn secondary">
+                    <i class="fas fa-sync-alt"></i> Yenilə
+                </button>
+                <button onclick="openModal('calendar-view-modal')" class="action-btn success">
+                    <i class="fas fa-calendar-week"></i> Təqvim Görünüşü
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 Avtoyuma Pro İdarəetmə Sistemi | Randevu İdarəetmə</p>
+        </footer>
+    </div>
+
+    <!-- Yeni Randevu Modalı -->
+    <div class="modal" id="new-appointment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> Yeni Randevu</h3>
+                <button class="modal-close" onclick="closeModal('new-appointment-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="new-appointment-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Müştəri</label>
+                            <select id="new-customer" name="customerId" class="form-control" required>
+                                <option value="">Müştəri seçin</option>
+                            </select>
+                            <small>
+                                <a href="#" id="add-new-customer" style="color: #2196F3;">
+                                    <i class="fas fa-user-plus"></i> Yeni müştəri əlavə et
+                                </a>
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label>Filial</label>
+                            <select id="new-branch" name="branchId" class="form-control" required 
+                                    onchange="updateTimeSlots()">
+                                <option value="">Filial seçin</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Maşın Modeli</label>
+                            <input type="text" name="carModel" class="form-control" placeholder="Məs: BMW X5">
+                        </div>
+                        <div class="form-group">
+                            <label>Qeydiyyat Nömrəsi</label>
+                            <input type="text" name="carPlate" class="form-control" placeholder="Məs: 10-AA-123">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Xidmət</label>
+                            <select id="new-service" name="serviceId" class="form-control" required>
+                                <option value="">Xidmət seçin</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Qiymət (₼)</label>
+                            <input type="number" id="new-price" name="price" class="form-control" step="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tarix</label>
+                            <input type="date" id="new-date" name="date" class="form-control" required 
+                                   onchange="updateTimeSlots()">
+                        </div>
+                        <div class="form-group">
+                            <label>Vaxt</label>
+                            <select id="new-time" name="time" class="form-control" required>
+                                <option value="">Vaxt seçin</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Müddət (dəq)</label>
+                            <input type="number" id="new-duration" name="duration" class="form-control" value="30" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ədvə Ödəniş (₼)</label>
+                            <input type="number" name="amountPaid" class="form-control" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Qeydlər</label>
+                            <textarea name="notes" class="form-control" rows="2" placeholder="Əlavə qeydlər..."></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('new-appointment-modal')" class="btn btn-secondary">Ləğv et</button>
+                <button onclick="createAppointment()" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Yadda Saxla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Digər modallar (qısaldılmış) -->
+    <!-- Yeni Müştəri Modalı -->
+    <!-- Randevu Detalları Modalı -->
+    <!-- Təqvim Görünüşü Modalı -->
+
+    <script src="js/appointments.js"></script>
+</body>
+</html>

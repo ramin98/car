@@ -1,0 +1,42 @@
+[
+  {
+    "id": "s1",
+    "name": "Standart Yuma",
+    "description": "Xarici yuma, təkərlərin təmizlənməsi",
+    "price": 15,
+    "duration": 30,
+    "category": "yuma",
+    "isActive": true,
+    "createdAt": "2024-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "s2",
+    "name": "Premium Detailing",
+    "description": "Tam daxili və xarici təmizlik, cilalama",
+    "price": 120,
+    "duration": 180,
+    "category": "detailing",
+    "isActive": true,
+    "createdAt": "2024-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "s3",
+    "name": "Salon Təmizliyi",
+    "description": "Daxili təmizlik, vakum, panel təmizliyi",
+    "price": 40,
+    "duration": 60,
+    "category": "təmizlik",
+    "isActive": true,
+    "createdAt": "2024-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "s4",
+    "name": "Motor Yuma",
+    "description": "Motor hissəsinin təmizlənməsi",
+    "price": 25,
+    "duration": 45,
+    "category": "yuma",
+    "isActive": true,
+    "createdAt": "2024-01-01T10:00:00.000Z"
+  }
+]

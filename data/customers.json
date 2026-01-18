@@ -1,0 +1,44 @@
+[
+  {
+    "id": "cust1",
+    "fullName": "Rəşid Əliyev",
+    "phone": "+994 50 123 45 67",
+    "email": "reshid@example.com",
+    "carModel": "Mercedes E-Class",
+    "carPlate": "10-AA-123",
+    "totalVisits": 8,
+    "totalSpent": 420.50,
+    "points": 120,
+    "lastVisit": "2024-03-10T14:30:00.000Z",
+    "notes": "Premium detailing üstünlük verir",
+    "createdAt": "2024-01-05T10:00:00.000Z"
+  },
+  {
+    "id": "cust2",
+    "fullName": "Aygün Məmmədova",
+    "phone": "+994 55 234 56 78",
+    "email": "aygun@example.com",
+    "carModel": "BMW X5",
+    "carPlate": "90-BB-456",
+    "totalVisits": 12,
+    "totalSpent": 680.75,
+    "points": 210,
+    "lastVisit": "2024-03-12T11:00:00.000Z",
+    "notes": "Həftəlik yuma abunəsi istəyir",
+    "createdAt": "2023-12-15T10:00:00.000Z"
+  },
+  {
+    "id": "cust3",
+    "fullName": "Elvin Hüseynov",
+    "phone": "+994 70 345 67 89",
+    "email": "elvin@example.com",
+    "carModel": "Toyota Camry",
+    "carPlate": "10-CC-789",
+    "totalVisits": 5,
+    "totalSpent": 185.00,
+    "points": 55,
+    "lastVisit": "2024-03-08T16:45:00.000Z",
+    "notes": "",
+    "createdAt": "2024-02-20T10:00:00.000Z"
+  }
+]

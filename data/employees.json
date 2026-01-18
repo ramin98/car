@@ -1,0 +1,50 @@
+[
+  {
+    "id": "emp1",
+    "name": "Samir Kərimov",
+    "phone": "+994 51 111 22 33",
+    "email": "samir@avtoyuma.az",
+    "position": "Usta",
+    "branchId": "br1",
+    "hourlyRate": 8.5,
+    "specialties": ["detailing", "cilalama"],
+    "totalJobs": 156,
+    "totalRevenue": 12480.50,
+    "rating": 4.8,
+    "isActive": true,
+    "hireDate": "2023-06-01T00:00:00.000Z",
+    "createdAt": "2023-06-01T10:00:00.000Z"
+  },
+  {
+    "id": "emp2",
+    "name": "Nərmin Əliyeva",
+    "phone": "+994 55 222 33 44",
+    "email": "nermin@avtoyuma.az",
+    "position": "Yuyucu",
+    "branchId": "br1",
+    "hourlyRate": 6.5,
+    "specialties": ["yuma", "daxili təmizlik"],
+    "totalJobs": 203,
+    "totalRevenue": 8120.00,
+    "rating": 4.5,
+    "isActive": true,
+    "hireDate": "2023-08-15T00:00:00.000Z",
+    "createdAt": "2023-08-15T10:00:00.000Z"
+  },
+  {
+    "id": "emp3",
+    "name": "Rövşən Vəliyev",
+    "phone": "+994 70 333 44 55",
+    "email": "rovshan@avtoyuma.az",
+    "position": "Detailing Ustası",
+    "branchId": "br2",
+    "hourlyRate": 10.0,
+    "specialties": ["detailing", "cilalama", "motor yuma"],
+    "totalJobs": 89,
+    "totalRevenue": 10680.00,
+    "rating": 4.9,
+    "isActive": true,
+    "hireDate": "2023-11-01T00:00:00.000Z",
+    "createdAt": "2023-11-01T10:00:00.000Z"
+  }
+]

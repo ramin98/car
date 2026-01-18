@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hesabatlar - Avtoyuma Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-chart-bar"></i>
+                <h1>Biznes Hesabatları</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html"><i class="fas fa-home"></i> Ana Səhifə</a>
+                <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="appointments.html"><i class="fas fa-calendar-alt"></i> Randevular</a>
+                <a href="reports.html" class="active"><i class="fas fa-file-alt"></i> Hesabatlar</a>
+                <a href="admin.html"><i class="fas fa-cog"></i> İdarəetmə</a>
+            </nav>
+            <div class="user-info">
+                <span id="report-period"></span>
+                <button onclick="window.print()" class="btn" style="margin-top: 5px;">
+                    <i class="fas fa-print"></i> Çap et
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-section" style="background: linear-gradient(135deg, #9C27B0, #673AB7);">
+                <h2>Ətraflı Biznes Hesabatları</h2>
+                <p>Biznesinizin bütün tərəflərini rəqəmsal olaraq izləyin</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'daily-report')">
+                    <i class="fas fa-calendar-day"></i> Günlük
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'monthly-report')">
+                    <i class="fas fa-calendar-alt"></i> Aylıq
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'comparison-report')">
+                    <i class="fas fa-balance-scale"></i> Filial Müqayisəsi
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'custom-report')">
+                    <i class="fas fa-filter"></i> Fərdi Hesabat
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'financial-report')">
+                    <i class="fas fa-money-bill-wave"></i> Maliyyə
+                </button>
+            </div>
+
+            <!-- Günlük Hesabat -->
+            <div id="daily-report" class="tab-content active">
+                <div class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Günlük Hesabat Tarixi</label>
+                            <input type="date" id="daily-report-date" class="form-control" 
+                                   value="${new Date().toISOString().split('T')[0]}">
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button onclick="loadDailyReport(document.getElementById('daily-report-date').value)" 
+                                    class="btn btn-primary">
+                                <i class="fas fa-search"></i> Hesabatı Yüklə
+                            </button>
+                            <button onclick="printDailyReport()" class="btn btn-success">
+                                <i class="fas fa-print"></i> Çap et
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="daily-report-content">
+                        <!-- Günlük hesabat burada yüklənəcək -->
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Hesabat yüklənir...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aylıq Hesabat -->
+            <div id="monthly-report" class="tab-content">
+                <div class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>İl</label>
+                            <select id="report-year" class="form-control">
+                                ${(() => {
+                                    const currentYear = new Date().getFullYear();
+                                    let options = '';
+                                    for (let year = currentYear - 2; year <= currentYear; year++) {
+                                        options += `<option value="${year}" ${year === currentYear ? 'selected' : ''}>${year}</option>`;
+                                    }
+                                    return options;
+                                })()}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ay</label>
+                            <select id="report-month" class="form-control">
+                                <option value="01">Yanvar</option>
+                                <option value="02">Fevral</option>
+                                <option value="03">Mart</option>
+                                <option value="04">Aprel</option>
+                                <option value="05">May</option>
+                                <option value="06">İyun</option>
+                                <option value="07">İyul</option>
+                                <option value="08">Avqust</option>
+                                <option value="09">Sentyabr</option>
+                                <option value="10">Oktyabr</option>
+                                <option value="11">Noyabr</option>
+                                <option value="12">Dekabr</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button onclick="loadMonthlyReport()" class="btn btn-primary">
+                                <i class="fas fa-chart-bar"></i> Hesabatı Yüklə
+                            </button>
+                            <button onclick="exportMonthlyReport()" class="btn btn-warning">
+                                <i class="fas fa-file-excel"></i> Excel-ə Export
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="monthly-report-content">
+                        <!-- Aylıq hesabat burada yüklənəcək -->
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Aylıq hesabat yüklənir...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filial Müqayisəsi -->
+            <div id="comparison-report" class="tab-content">
+                <div class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Müqayisə Dövrü</label>
+                            <select id="comparison-period" class="form-control">
+                                <option value="today">Bugün</option>
+                                <option value="week">Bu Həftə</option>
+                                <option value="month" selected>Bu Ay</option>
+                                <option value="quarter">Bu Rüb</option>
+                                <option value="year">Bu İl</option>
+                                <option value="custom">Fərdi Dövr</option>
+                            </select>
+                        </div>
+                        <div class="form-group custom-period" style="display: none;">
+                            <label>Başlanğıc Tarixi</label>
+                            <input type="date" id="comparison-start-date" class="form-control">
+                        </div>
+                        <div class="form-group custom-period" style="display: none;">
+                            <label>Bitmə Tarixi</label>
+                            <input type="date" id="comparison-end-date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button onclick="loadBranchComparison()" class="btn btn-primary">
+                                <i class="fas fa-chart-pie"></i> Müqayisə Et
+                            </button>
+                            <button onclick="exportComparisonReport()" class="btn btn-success">
+                                <i class="fas fa-file-pdf"></i> PDF-ə Çevir
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="comparison-report-content">
+                        <!-- Filial müqayisəsi burada yüklənəcək -->
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Müqayisə hesabatı yüklənir...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fərdi Hesabat -->
+            <div id="custom-report" class="tab-content">
+                <div class="form-container">
+                    <h3><i class="fas fa-cogs"></i> Fərdi Hesabat Parametrləri</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Başlanğıc Tarixi</label>
+                            <input type="date" id="report-start-date" class="form-control"
+                                   value="${new Date(new Date().setDate(new Date().getDate() - 30)).toISOString().split('T')[0]}">
+                        </div>
+                        <div class="form-group">
+                            <label>Bitmə Tarixi</label>
+                            <input type="date" id="report-end-date" class="form-control"
+                                   value="${new Date().toISOString().split('T')[0]}">
+                        </div>
+                        <div class="form-group">
+                            <label>Hesabat Növü</label>
+                            <select id="report-type" class="form-control">
+                                <option value="summary">Xülasə</option>
+                                <option value="detailed">Ətraflı</option>
+                                <option value="financial">Maliyyə</option>
+                                <option value="performance">Performans</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Filial Seçimi</label>
+                            <select id="report-branch" class="form-control">
+                                <option value="all">Bütün Filiallar</option>
+                                <!-- Filiallar burada yüklənəcək -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Xidmət Kateqoriyası</label>
+                            <select id="report-category" class="form-control">
+                                <option value="all">Bütün Kateqoriyalar</option>
+                                <option value="yuma">Yuma</option>
+                                <option value="detailing">Detailing</option>
+                                <option value="təmizlik">Təmizlik</option>
+                                <option value="digər">Digər</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button onclick="generateCustomReport()" class="btn btn-primary">
+                                <i class="fas fa-play-circle"></i> Hesabatı Hazırla
+                            </button>
+                            <button onclick="saveReportTemplate()" class="btn btn-secondary">
+                                <i class="fas fa-save"></i> Şablonu Saxla
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="custom-report-content">
+                        <!-- Fərdi hesabat burada görünəcək -->
+                        <div class="info-box">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Parametrləri seçib "Hesabatı Hazırla" düyməsini basın</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maliyyə Hesabatı -->
+            <div id="financial-report" class="tab-content">
+                <div class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Maliyyə Dövrü</label>
+                            <select id="financial-period" class="form-control">
+                                <option value="today">Bugün</option>
+                                <option value="yesterday">Dünən</option>
+                                <option value="week">Bu Həftə</option>
+                                <option value="last_week">Keçən Həftə</option>
+                                <option value="month" selected>Bu Ay</option>
+                                <option value="last_month">Keçən Ay</option>
+                                <option value="quarter">Bu Rüb</option>
+                                <option value="year">Bu İl</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button onclick="loadFinancialReport()" class="btn btn-primary">
+                                <i class="fas fa-chart-line"></i> Maliyyə Hesabatı
+                            </button>
+                            <button onclick="printFinancialReport()" class="btn btn-success">
+                                <i class="fas fa-print"></i> Çap et
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="financial-report-content">
+                        <!-- Maliyyə hesabatı burada yüklənəcək -->
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Maliyyə hesabatı yüklənir...
+                        </div>
+                    </div>
+                    
+                    <div class="summary-cards" style="margin-top: 30px;">
+                        <div class="quick-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background-color: #4CAF50;">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="total-income">0 ₼</h3>
+                                    <p>Ümumi Gəlir</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background-color: #F44336;">
+                                    <i class="fas fa-money-bill-alt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="total-expenses">0 ₼</h3>
+                                    <p>Ümumi Xərclər</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background-color: #2196F3;">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="net-profit">0 ₼</h3>
+                                    <p>Xalis Mənfəət</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background-color: #FF9800;">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="profit-margin">0%</h3>
+                                    <p>Mənfəət Marjı</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons" style="margin-top: 30px;">
+                <button onclick="exportAllReports()" class="action-btn primary">
+                    <i class="fas fa-file-archive"></i> Bütün Hesabatları Export et
+                </button>
+                <button onclick="scheduleReport()" class="action-btn secondary">
+                    <i class="fas fa-clock"></i> Planlaşdırılmış Hesabat
+                </button>
+                <button onclick="openReportHistory()" class="action-btn success">
+                    <i class="fas fa-history"></i> Hesabat Arxivi
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 Avtoyuma Pro İdarəetmə Sistemi | Həftəlik, Aylıq və İllik Hesabatlar</p>
+        </footer>
+    </div>
+
+    <!-- Hesabat Tarixçəsi Modalı -->
+    <div class="modal" id="report-history-modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-history"></i> Hesabat Tarixçəsi</h3>
+                <button class="modal-close" onclick="closeModal('report-history-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tarix</th>
+                                <th>Hesabat Növü</th>
+                                <th>Dövr</th>
+                                <th>Yaradan</th>
+                                <th>Status</th>
+                                <th>Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-history-list">
+                            <!-- Tarixçə burada yüklənəcək -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/reports.js"></script>
+    <script>
+        // Period dəyişikliyi
+        document.getElementById('comparison-period').addEventListener('change', function() {
+            const customPeriods = document.querySelectorAll('.custom-period');
+            if (this.value === 'custom') {
+                customPeriods.forEach(el => el.style.display = 'block');
+            } else {
+                customPeriods.forEach(el => el.style.display = 'none');
+            }
+        });
+
+        // Cari dövrü göstər
+        const reportPeriod = document.getElementById('report-period');
+        if (reportPeriod) {
+            const now = new Date();
+            reportPeriod.textContent = now.toLocaleDateString('az-AZ', {
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        // İlkin yükləmə
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDailyReport(new Date().toISOString().split('T')[0]);
+            loadBranchComparison();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "trx1",
+    "appointmentId": "apt1",
+    "customerId": "cust1",
+    "branchId": "br1",
+    "type": "income",
+    "amount": 120.00,
+    "paymentMethod": "cash",
+    "description": "Premium Detailing xidməti",
+    "date": "2024-03-15T13:05:00.000Z",
+    "createdAt": "2024-03-15T13:05:00.000Z"
+  },
+  {
+    "id": "trx2",
+    "appointmentId": "apt3",
+    "customerId": "cust3",
+    "branchId": "br2",
+    "type": "income",
+    "amount": 20.00,
+    "paymentMethod": "card",
+    "description": "Salon Təmizliyi - ədvə",
+    "date": "2024-03-16T10:00:00.000Z",
+    "createdAt": "2024-03-16T10:00:00.000Z"
+  },
+  {
+    "id": "trx3",
+    "type": "expense",
+    "branchId": "br1",
+    "amount": 150.00,
+    "category": "avadanlıq",
+    "description": "Yeni vakuum alındı",
+    "date": "2024-03-10T09:00:00.000Z",
+    "createdAt": "2024-03-10T09:00:00.000Z"
+  }
+]

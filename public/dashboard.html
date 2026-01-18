@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Avtoyuma Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h1>İdarəetmə Paneli</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html"><i class="fas fa-home"></i> Ana Səhifə</a>
+                <a href="dashboard.html" class="active"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="appointments.html"><i class="fas fa-calendar-alt"></i> Randevular</a>
+                <a href="reports.html"><i class="fas fa-file-alt"></i> Hesabatlar</a>
+                <a href="admin.html"><i class="fas fa-cog"></i> İdarəetmə</a>
+            </nav>
+            <div class="user-info">
+                <span id="dashboard-date"></span>
+                <button onclick="window.print()" class="btn" style="margin-top: 5px;">
+                    <i class="fas fa-print"></i> Çap et
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-section" style="background: linear-gradient(135deg, #27ae60, #2ecc71);">
+                <h2>İş Performansı Dashboard</h2>
+                <p>Biznesinizin bütün tərəflərini bir pəncərədən izləyin</p>
+            </div>
+
+            <div class="quick-stats" id="dashboard-stats">
+                <!-- Statistik məlumatlar burada yüklənəcək -->
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'overview')">
+                    <i class="fas fa-eye"></i> Ümumi Baxış
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'financial')">
+                    <i class="fas fa-money-bill"></i> Maliyyə
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'performance')">
+                    <i class="fas fa-tachometer-alt"></i> Performans
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'comparison')">
+                    <i class="fas fa-balance-scale"></i> Müqayisə
+                </button>
+            </div>
+
+            <div id="overview" class="tab-content active">
+                <div class="dashboard-grid">
+                    <div class="chart-container">
+                        <h3><i class="fas fa-chart-bar"></i> Günlük Gəlir</h3>
+                        <div class="chart-placeholder" id="daily-revenue-chart">
+                            Günlük gəlir qrafiki burada olacaq
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3><i class="fas fa-chart-pie"></i> Xidmət Növləri</h3>
+                        <div class="chart-placeholder" id="services-chart">
+                            Xidmət paylanması qrafiki burada olacaq
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3><i class="fas fa-calendar-alt"></i> Randevu Statistikası</h3>
+                        <div class="chart-placeholder" id="appointments-chart">
+                            Randevu statistikası burada olacaq
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3><i class="fas fa-user-tie"></i> İşçi Performansı</h3>
+                        <div class="chart-placeholder" id="employees-chart">
+                            İşçi performansı burada olacaq
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="financial" class="tab-content">
+                <div class="form-container">
+                    <h3><i class="fas fa-filter"></i> Tarix Aralığı Seçin</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Başlanğıc Tarixi</label>
+                            <input type="date" id="start-date" class="form-control" 
+                                   value="${new Date(new Date().setDate(new Date().getDate() - 30)).toISOString().split('T')[0]}">
+                        </div>
+                        <div class="form-group">
+                            <label>Bitmə Tarixi</label>
+                            <input type="date" id="end-date" class="form-control" 
+                                   value="${new Date().toISOString().split('T')[0]}">
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button onclick="loadFinancialReport()" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Hesabat Yüklə
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="financial-results">
+                        <!-- Maliyyə hesabatları burada görünəcək -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="performance" class="tab-content">
+                <div class="table-container">
+                    <h3 style="padding: 20px; margin: 0;"><i class="fas fa-trophy"></i> İşçi Reytinqi</h3>
+                    <div class="table-responsive">
+                        <table class="data-table" id="performance-table">
+                            <thead>
+                                <tr>
+                                    <th>№</th>
+                                    <th>İşçi Adı</th>
+                                    <th>Filial</th>
+                                    <th>Tamamlanan İş</th>
+                                    <th>Ümumi Gəlir</th>
+                                    <th>Orta Qiymət</th>
+                                    <th>Performans</th>
+                                </tr>
+                            </thead>
+                            <tbody id="performance-data">
+                                <!-- İşçi məlumatları burada yüklənəcək -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="chart-container" style="margin-top: 30px;">
+                    <h3><i class="fas fa-chart-line"></i> İşçi Məhsuldarlığı</h3>
+                    <div class="chart-placeholder">
+                        İşçi məhsuldarlığı qrafiki burada olacaq
+                    </div>
+                </div>
+            </div>
+
+            <div id="comparison" class="tab-content">
+                <div class="form-container">
+                    <h3><i class="fas fa-code-branch"></i> Filial Müqayisəsi</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Dövr Seçin</label>
+                            <select id="comparison-period" class="form-control">
+                                <option value="today">Bugün</option>
+                                <option value="week">Bu Həftə</option>
+                                <option value="month" selected>Bu Ay</option>
+                                <option value="quarter">Bu Rüb</option>
+                                <option value="year">Bu İl</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button onclick="loadBranchComparison()" class="btn btn-primary">
+                                <i class="fas fa-chart-bar"></i> Müqayisə Et
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="comparison-results">
+                        <!-- Müqayisə nəticələri burada görünəcək -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button onclick="exportDashboardData()" class="action-btn primary">
+                    <i class="fas fa-file-export"></i> Məlumatları Export et
+                </button>
+                <button onclick="refreshDashboard()" class="action-btn secondary">
+                    <i class="fas fa-sync-alt"></i> Yenilə
+                </button>
+                <button onclick="window.print()" class="action-btn success">
+                    <i class="fas fa-print"></i> Çap et
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 Avtoyuma Pro İdarəetmə Sistemi | Real vaxt monitorinq</p>
+        </footer>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
